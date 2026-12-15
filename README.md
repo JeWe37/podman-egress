@@ -3,17 +3,17 @@
 > [!WARNING]
 > This project is entirely AI-written. Review the installer and hook before running them. Test your policy before relying on it.
 
-A minimal outbound firewall for rootless Podman. One Python hook blocks new connections to the IP ranges you choose. Replies and traffic to other destinations pass through. No daemon or sidecar.
+A minimal outbound firewall for rootless Podman. One Bash hook blocks new connections to the IP ranges you choose. Replies and traffic to other destinations pass through. No daemon or sidecar.
 
 ## Install
 
-On Linux with Podman, crun, Python 3.9+, nftables and curl, run as the **rootless Podman user**. Replace the example ranges with the networks you want to protect.
+On Linux with Podman, crun, Bash 4.4+, jq 1.6+, nftables, curl and `cmp`, run as the **rootless Podman user**. Replace the example ranges with the networks you want to protect.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/JeWe37/podman-egress/main/install.sh | bash -s -- 10.0.0.0/8 fd00::/8
 ```
 
-This selects crun and enables the hook for **all new containers of this user** via `~/.config/containers/containers.conf.d/90-egress.conf`. Rerun with the full list to change ranges. Restart an active Podman API service with `systemctl --user try-restart podman.service` and recreate affected containers.
+The same command upgrades the old Python hook. This selects crun and enables the hook for **all new containers of this user** via `~/.config/containers/containers.conf.d/90-egress.conf`. Rerun with the full list to change ranges. Restart any active Podman API service using the systemd manager that runs it, then recreate affected containers.
 
 ## Allow an exception
 
